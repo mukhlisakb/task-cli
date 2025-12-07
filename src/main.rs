@@ -54,16 +54,16 @@ fn main() {
                 }
                 "4" => {
                     println!("Delete a task");
-                    let mut id: String = String::new();
+                    let mut id = String::new();
                     if stdin().read_line(&mut id).is_ok() {
                         if let Ok(id_32) = id.trim().parse::<u32>() {
-                            if id_32 as usize > 0 && id_32 as usize >= tasks.len() {
-                                tasks.remove(id_32 as usize -1);
-                                println!("Task Successfully deleted: {}", id_32);
+                            if id_32 > 0 && id_32 <= tasks.len() as u32 {
+                                let removed = tasks.remove(id_32 as usize - 1);
+                                println!("Task Successfully deleted: {}", removed);
                             } else {
                                 println!("Task not found: {}", id_32);
                             }
-                        };
+                        }
                     }
                 }
                 "5" => {
